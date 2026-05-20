@@ -26,7 +26,7 @@ class animalController extends Controller
             'habitat'=>$request->habitat
         ]);
 
-        return redirect()->route('home');
+        return redirect()->route('home')->with('success', 'Animal added successfully.');
     }
 
     public function show($id){
@@ -48,7 +48,7 @@ class animalController extends Controller
             'habitat'=>$request->habitat
         ]);
 
-        return redirect()->route('home');
+        return redirect()->route('home')->with('success', 'Animal updated successfully.');
 
     }
 
@@ -56,6 +56,6 @@ class animalController extends Controller
 	    $animal = Animals::findOrFail($id);
 	    $animal->delete();
 
-	    return redirect()->route('home');
+	    return redirect()->route('home')->with('success', 'Animal deleted successfully.');
     }
 }
